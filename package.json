@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "Desktop REST client with a visual API flow builder",
   "author": "ApiFlow",
+  "license": "MIT",
   "private": true,
   "main": "./out/main/index.js",
   "scripts": {

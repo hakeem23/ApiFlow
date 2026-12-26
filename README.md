@@ -6,7 +6,11 @@ A desktop REST client for Windows, macOS and Linux, with a visual builder for ch
 - **Postman import**: collections (v2.0 and v2.1) and environments. Scripts are not run; the import tells you how many were skipped.
 - **Flows**: drag requests onto a canvas and connect their **Success** and **Failure** outputs. Save values such as a token from one response and use them in the next request.
 
-## Run it
+## Install
+
+Download the installer for your system from the [latest release](https://github.com/hakeem23/ApiFlow/releases/latest). The first launch shows a security warning; see [Windows, macOS and Linux](#windows-macos-and-linux).
+
+## Run it from source
 
 ```sh
 npm install
@@ -70,3 +74,11 @@ Build each platform's installer on that platform. `.github/workflows/build.yml` 
 - **Linux**: use the `.deb` on Ubuntu and Debian. The AppImage needs FUSE 2, and Ubuntu 24.04 and later can block its sandbox. Building a `.deb` outside a clone from GitHub needs a `homepage` in `package.json`.
 
 Your work is stored in `workspace.json` in the app's data folder. It is plain text, including any tokens and passwords you enter.
+
+## Release a new version
+
+Set the version with `npm version 0.2.0` (this also commits and tags it), then run `git push --follow-tags`. Once every platform passes, GitHub publishes the installers with the notes in `.github/release-notes.md`.
+
+## License
+
+[MIT](LICENSE)

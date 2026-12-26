@@ -1,7 +1,7 @@
 appId: com.apiflow.desktop
 productName: ApiFlow
 directories: { output: dist, buildResources: build }
-files: [out/**, package.json]
+files: [out/**, package.json, LICENSE]
 artifactName: ${productName}-${version}-${os}-${arch}.${ext}
 win:
   target: [nsis]
