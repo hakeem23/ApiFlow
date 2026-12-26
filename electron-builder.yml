@@ -1,0 +1,25 @@
+appId: com.apiflow.desktop
+productName: ApiFlow
+directories: { output: dist, buildResources: build }
+files: [out/**, package.json]
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+win:
+  target: [nsis]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+mac:
+  target:
+    - { target: dmg, arch: [arm64, x64] }
+    - { target: zip, arch: [arm64, x64] }
+  category: public.app-category.developer-tools
+  # Ad-hoc signature: Apple Silicon will not run an app without one. It does not identify the author,
+  # so macOS still warns. With an Apple Developer certificate, remove these two lines and notarize.
+  identity: '-'
+  hardenedRuntime: false
+linux:
+  # The .deb takes its homepage from the GitHub remote, or from "homepage" in package.json.
+  target: [AppImage, deb]
+  executableName: apiflow
+  category: Development
+  maintainer: ApiFlow

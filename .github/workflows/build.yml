@@ -1,0 +1,61 @@
+# Tests the app and builds installers on each platform. Installers are attached to the run.
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run dist
+        env:
+          # The Mac build only gets an ad-hoc signature, which needs no secrets and is safe on pull requests.
+          CSC_FOR_PULL_REQUEST: 'true'
+      - name: Check the Mac signatures
+        if: runner.os == 'macOS'
+        run: |
+          codesign --verify --deep --strict dist/mac-arm64/ApiFlow.app
+          codesign --verify --deep --strict dist/mac/ApiFlow.app
+      - name: Test the packaged app
+        if: runner.os != 'Linux'
+        run: npm run test:e2e
+        env: { APIFLOW_PACKAGED: '1' }
+      - name: Test the packaged app
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb
+          # Ubuntu 24.04 blocks the Chromium sandbox for apps that were not installed from a package.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          xvfb-run --auto-servernum npm run test:e2e
+        env: { APIFLOW_PACKAGED: '1' }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-screenshots-${{ runner.os }}
+          path: test-results
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ApiFlow-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.zip
+            dist/*.AppImage
+            dist/*.deb
