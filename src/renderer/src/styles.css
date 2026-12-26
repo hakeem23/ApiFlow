@@ -160,3 +160,11 @@ mark.unknown, .cm-variable.unknown { background: color-mix(in srgb, var(--warn) 
 .variable-box textarea, .variable-box input, .variable-value code { font: 12px/1.5 var(--mono); overflow-wrap: anywhere; }
 .variable-head { display: flex; align-items: center; } .variable-head strong { flex: 1; font-family: var(--mono); overflow-wrap: anywhere; }
 .variable-value { display: flex; flex-direction: column; } .variable-value code { max-height: 90px; overflow: auto; }
+/* Small windows: the side panels give way so the canvas stays usable. */
+@media (max-width: 1250px) {
+  .rail { width: 64px; } .rail button { font-size: 9.5px; }
+  .panel { width: 168px; }
+  .flow-main { grid-template-columns: 140px minmax(200px, 1fr) 250px; }
+  .palette, .inspector { padding-inline: 8px; }
+  .log-title { width: 150px; }
+}

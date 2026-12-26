@@ -280,7 +280,7 @@ export function FlowEditor({ id }: { id: string }) {
               onNodeContextMenu={(e, n) => openBlockMenu(e, n.id)} onSelectionContextMenu={(e, list) => void showMenu(e, blockMenu(list.map((n) => n.id)))}
               onPaneContextMenu={(e) => void showMenu(e, canvasMenu({ x: e.clientX, y: e.clientY }))}
               onEdgeContextMenu={(e, edge) => void showMenu(e, [{ label: 'Delete connection', run: () => setEdges((current) => current.filter((x) => x.id !== edge.id)) }])}
-              fitView fitViewOptions={{ padding: '6%', maxZoom: 1 }} minZoom={0.2} deleteKeyCode={['Delete', 'Backspace']}>
+              fitView fitViewOptions={{ padding: '6%', maxZoom: 1 }} minZoom={0.1} deleteKeyCode={['Delete', 'Backspace']}>
               <Background gap={20} />
               <Controls showInteractive={false} />
             </ReactFlow>
